@@ -9,10 +9,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### State & Persistence
 
-- [ ] **STATE-01**: Run state persists to JSON files after every phase transition
-- [ ] **STATE-02**: Re-invocation on a partial run resumes from the next incomplete phase
-- [ ] **STATE-03**: State writes are atomic (write-then-rename) to prevent corruption
-- [ ] **STATE-04**: Each run gets a unique state file (`state/run-{timestamp}.json`)
+- [x] **STATE-01**: Run state persists to JSON files after every phase transition
+- [x] **STATE-02**: Re-invocation on a partial run resumes from the next incomplete phase
+- [x] **STATE-03**: State writes are atomic (write-then-rename) to prevent corruption
+- [x] **STATE-04**: Each run gets a unique state file (`state/run-{timestamp}.json`)
 
 ### Subagent Isolation
 
@@ -85,10 +85,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| STATE-01 | Phase 1 | Pending |
-| STATE-02 | Phase 1 | Pending |
-| STATE-03 | Phase 1 | Pending |
-| STATE-04 | Phase 1 | Pending |
+| STATE-01 | Phase 1 | Complete |
+| STATE-02 | Phase 1 | Complete |
+| STATE-03 | Phase 1 | Complete |
+| STATE-04 | Phase 1 | Complete |
 | EXEC-04 | Phase 1 | Pending |
 | EXEC-05 | Phase 1 | Pending |
 | DLVR-05 | Phase 1 | Complete |
