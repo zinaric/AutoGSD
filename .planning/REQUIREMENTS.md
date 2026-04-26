@@ -33,8 +33,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **EXEC-01**: Full lifecycle mode: idea → project init → plan → execute all phases → report
 - [ ] **EXEC-02**: User can auto-select recommended options at GSD decision points
 - [ ] **EXEC-03**: Idle detection via timeout (default 30s) + pattern match triggers auto-continue
-- [ ] **EXEC-04**: GSD artifact reader parses ROADMAP.md, STATE.md, REQUIREMENTS.md natively
-- [ ] **EXEC-05**: Phase discovery extracts phase list from ROADMAP.md
+- [x] **EXEC-04**: GSD artifact reader parses ROADMAP.md, STATE.md, REQUIREMENTS.md natively
+- [x] **EXEC-05**: Phase discovery extracts phase list from ROADMAP.md
 - [ ] **EXEC-06**: Selective phase re-run: re-run only failed or specified phases without re-executing earlier clean phases
 
 ### Deferred Testing
@@ -89,8 +89,8 @@ Requirements for initial release. Each maps to roadmap phases.
 | STATE-02 | Phase 1 | Complete |
 | STATE-03 | Phase 1 | Complete |
 | STATE-04 | Phase 1 | Complete |
-| EXEC-04 | Phase 1 | Pending |
-| EXEC-05 | Phase 1 | Pending |
+| EXEC-04 | Phase 1 | Complete |
+| EXEC-05 | Phase 1 | Complete |
 | DLVR-05 | Phase 1 | Complete |
 | ISOL-01 | Phase 2 | Pending |
 | ISOL-02 | Phase 2 | Pending |
