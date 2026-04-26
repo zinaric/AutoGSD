@@ -1,0 +1,127 @@
+# Requirements: AutoGSD
+
+**Defined:** 2026-04-26
+**Core Value:** One command takes a project idea and produces a fully built codebase with all user-testing items collected and presented at the end — zero mid-run prompts.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### State & Persistence
+
+- [ ] **STATE-01**: Run state persists to JSON files after every phase transition
+- [ ] **STATE-02**: Re-invocation on a partial run resumes from the next incomplete phase
+- [ ] **STATE-03**: State writes are atomic (write-then-rename) to prevent corruption
+- [ ] **STATE-04**: Each run gets a unique state file (`state/run-{timestamp}.json`)
+
+### Subagent Isolation
+
+- [ ] **ISOL-01**: Each phase executes in a fresh Claude subagent with isolated context
+- [ ] **ISOL-02**: Only structured summaries return to the main orchestrator (not raw output)
+- [ ] **ISOL-03**: Phase summary includes: phase name, status, deferred tests, errors, summary text
+
+### Safety
+
+- [ ] **SAFE-01**: Max wall-time per phase enforced (default 30 min, configurable)
+- [ ] **SAFE-02**: Max consecutive `continue` sends enforced (default 5, configurable)
+- [ ] **SAFE-03**: Exceeding safety cap aborts phase with diagnostic message
+- [ ] **SAFE-04**: Circuit breaker on repeated identical subagent calls
+- [ ] **SAFE-05**: Non-recoverable error in any phase halts the run and surfaces diagnostic
+
+### Execution Engine
+
+- [ ] **EXEC-01**: Full lifecycle mode: idea → project init → plan → execute all phases → report
+- [ ] **EXEC-02**: User can auto-select recommended options at GSD decision points
+- [ ] **EXEC-03**: Idle detection via timeout (default 30s) + pattern match triggers auto-continue
+- [ ] **EXEC-04**: GSD artifact reader parses ROADMAP.md, STATE.md, REQUIREMENTS.md natively
+- [ ] **EXEC-05**: Phase discovery extracts phase list from ROADMAP.md
+- [ ] **EXEC-06**: Selective phase re-run: re-run only failed or specified phases without re-executing earlier clean phases
+
+### Deferred Testing
+
+- [ ] **TEST-01**: Testing markers ("please verify", "test this", "manually check", "confirm that") captured to JSONL
+- [ ] **TEST-02**: Deferred test items include: phase, instruction, timestamp, GSD context
+- [ ] **TEST-03**: Testing prompts never surface to user during execution
+- [ ] **TEST-04**: Final report groups deferred tests by phase, numbered sequentially
+
+### Delivery
+
+- [ ] **DLVR-01**: MCP server exposes `run-full-lifecycle` tool
+- [ ] **DLVR-02**: MCP server exposes `run-phase` tool for targeted execution
+- [ ] **DLVR-03**: MCP server exposes `get-run-status` tool for progress queries
+- [ ] **DLVR-04**: Claude Code skill (SKILL.md) provides user-facing interface invoking MCP tools
+- [ ] **DLVR-05**: MCP server uses stdio transport
+- [ ] **DLVR-06**: Dry-run mode previews what phases would run and decisions that would be made
+
+### Autonomy Configuration
+
+- [ ] **AUTO-01**: User can set autonomy level: full autopilot, gated (confirm at phase boundaries), or manual
+- [ ] **AUTO-02**: Default autonomy level is full autopilot
+- [ ] **AUTO-03**: Gated mode pauses between phases and presents phase summary before continuing
+
+## v2 Requirements
+
+### Advanced Features
+
+- **ADV-01**: Cross-run diff report comparing two run outputs
+- **ADV-02**: Multi-project parallel execution with queue support
+- **ADV-03**: TeammateIdle hook integration as cleaner idle detection
+- **ADV-04**: Real-time progress streaming to external dashboards
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| GUI / web dashboard | Target user lives in CLI/IDE; skill interface sufficient |
+| PTY/pexpect automation of Claude Code | GSD is a skill framework, not a CLI binary; hybrid approach instead |
+| Real-time streaming of phase output | Breaks subagent isolation; summaries only |
+| Modifying GSD source files | Read-only consumer; avoid fragile coupling |
+| Automatic git push | Irreversible side effect; safety risk in autopilot |
+| Plugin/extension system | Premature abstraction; no demand for v1 |
+| Built-in LLM model selection | MCP client owns model config |
+| Mobile app | CLI-only for foreseeable future |
+
+## Traceability
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| STATE-01 | — | Pending |
+| STATE-02 | — | Pending |
+| STATE-03 | — | Pending |
+| STATE-04 | — | Pending |
+| ISOL-01 | — | Pending |
+| ISOL-02 | — | Pending |
+| ISOL-03 | — | Pending |
+| SAFE-01 | — | Pending |
+| SAFE-02 | — | Pending |
+| SAFE-03 | — | Pending |
+| SAFE-04 | — | Pending |
+| SAFE-05 | — | Pending |
+| EXEC-01 | — | Pending |
+| EXEC-02 | — | Pending |
+| EXEC-03 | — | Pending |
+| EXEC-04 | — | Pending |
+| EXEC-05 | — | Pending |
+| EXEC-06 | — | Pending |
+| TEST-01 | — | Pending |
+| TEST-02 | — | Pending |
+| TEST-03 | — | Pending |
+| TEST-04 | — | Pending |
+| DLVR-01 | — | Pending |
+| DLVR-02 | — | Pending |
+| DLVR-03 | — | Pending |
+| DLVR-04 | — | Pending |
+| DLVR-05 | — | Pending |
+| DLVR-06 | — | Pending |
+| AUTO-01 | — | Pending |
+| AUTO-02 | — | Pending |
+| AUTO-03 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 31 total
+- Mapped to phases: 0
+- Unmapped: 31
+
+---
+*Requirements defined: 2026-04-26*
+*Last updated: 2026-04-26 after initial definition*
