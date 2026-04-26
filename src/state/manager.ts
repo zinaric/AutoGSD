@@ -53,7 +53,7 @@ export class StateManager {
   }
 
   findNextIncompletePhase(state: RunState): number | null {
-    const idx = state.phases.findIndex((p) => p.status !== "complete");
+    const idx = state.phases.findIndex((p) => p.status === "pending" || p.status === "running");
     return idx === -1 ? null : idx;
   }
 
