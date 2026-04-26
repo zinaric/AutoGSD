@@ -50,10 +50,13 @@ describe("MCP Server Smoke Test (DLVR-05)", () => {
 
   function startServer(): ChildProcess {
     const indexPath = path.join(process.cwd(), "src", "index.ts");
-    const proc = spawn("npx", ["tsx", indexPath], {
+    // Use cmd /c on Windows to avoid DEP0190 shell+args warning; on Unix use the binary directly
+    const isWindows = process.platform === "win32";
+    const cmd = isWindows ? "cmd" : "npx";
+    const args = isWindows ? ["/c", "npx", "tsx", indexPath] : ["tsx", indexPath];
+    const proc = spawn(cmd, args, {
       stdio: ["pipe", "pipe", "pipe"],
       cwd: process.cwd(),
-      shell: true,
     });
     serverProc = proc;
     return proc;
