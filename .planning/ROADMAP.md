@@ -12,7 +12,7 @@ AutoGSD is built in four phases that strictly follow the architecture's layer de
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - MCP scaffold, atomic state store, GSD artifact reader
+- [x] **Phase 1: Foundation** - MCP scaffold, atomic state store, GSD artifact reader (completed 2026-04-26)
 - [ ] **Phase 2: Safety & Isolation** - Phase state machine, dual safety caps, subagent dispatch
 - [ ] **Phase 3: Orchestration Engine** - Full execution loop, idle detection, deferred test collection
 - [ ] **Phase 4: Delivery** - All MCP tools wired, Claude Code skill, dry-run, autonomy config
@@ -29,12 +29,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Artifact reader parses ROADMAP.md, STATE.md, and REQUIREMENTS.md and aborts with a clear error on schema violation rather than silently misrouting
   4. `console.log` is banned by ESLint; all output goes to stderr or pino log file — running the server produces no stdout noise
   5. `tsup` build pipeline produces CJS+ESM output in strict TypeScript 5.5 mode with zero type errors
-**Plans:** 3/4 plans executed
+**Plans:** 4/4 plans complete
 Plans:
 - [x] 01-01-PLAN.md — Project scaffold, build toolchain, MCP server entry point with stdio transport
 - [x] 01-02-PLAN.md — Atomic state persistence (Zod schemas, StateManager, TDD)
 - [x] 01-03-PLAN.md — GSD artifact reader and phase extraction parser (TDD)
-- [ ] 01-04-PLAN.md — Wire MCP tools and smoke test proving fire-and-poll shape
+- [x] 01-04-PLAN.md — Wire MCP tools and smoke test proving fire-and-poll shape
 
 ### Phase 2: Safety & Isolation
 **Goal**: No subagent can run unchecked — phase state machine, dual safety caps, and per-phase context isolation are all enforced before any real API call is made
@@ -79,7 +79,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 3/4 | In Progress|  |
+| 1. Foundation | 4/4 | Complete   | 2026-04-26 |
 | 2. Safety & Isolation | 0/TBD | Not started | - |
 | 3. Orchestration Engine | 0/TBD | Not started | - |
 | 4. Delivery | 0/TBD | Not started | - |
