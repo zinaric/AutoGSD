@@ -46,9 +46,9 @@ Plans:
   3. A non-recoverable subagent error halts the entire run and surfaces the diagnostic (no silent swallowing)
   4. Each phase's subagent receives only a scoped prompt — raw transcript never re-enters the orchestrator; only the structured summary object (phase, status, deferred_tests, errors, summary text) returns
   5. Phase state transitions (PENDING → RUNNING → DONE/FAILED) are written atomically and survive a process kill mid-transition
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 Plans:
-- [ ] 02-01-PLAN.md — Schemas, error classes, and circuit breaker (foundation types)
+- [x] 02-01-PLAN.md — Schemas, error classes, and circuit breaker (foundation types)
 - [ ] 02-02-PLAN.md — PhaseExecutor with safety caps and context isolation
 - [ ] 02-03-PLAN.md — RunOrchestrator and findNextIncompletePhase fix
 
@@ -84,6 +84,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete    | 2026-04-26 |
-| 2. Safety & Isolation | 0/3 | Not started | - |
+| 2. Safety & Isolation | 1/3 | In Progress|  |
 | 3. Orchestration Engine | 0/TBD | Not started | - |
 | 4. Delivery | 0/TBD | Not started | - |
