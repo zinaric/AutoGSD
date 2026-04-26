@@ -16,7 +16,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Subagent Isolation
 
-- [ ] **ISOL-01**: Each phase executes in a fresh Claude subagent with isolated context
+- [x] **ISOL-01**: Each phase executes in a fresh Claude subagent with isolated context
 - [x] **ISOL-02**: Only structured summaries return to the main orchestrator (not raw output)
 - [x] **ISOL-03**: Phase summary includes: phase name, status, deferred tests, errors, summary text
 
@@ -26,7 +26,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **SAFE-02**: Max consecutive `continue` sends enforced (default 5, configurable)
 - [ ] **SAFE-03**: Exceeding safety cap aborts phase with diagnostic message
 - [x] **SAFE-04**: Circuit breaker on repeated identical subagent calls
-- [ ] **SAFE-05**: Non-recoverable error in any phase halts the run and surfaces diagnostic
+- [x] **SAFE-05**: Non-recoverable error in any phase halts the run and surfaces diagnostic
 
 ### Execution Engine
 
@@ -92,14 +92,14 @@ Requirements for initial release. Each maps to roadmap phases.
 | EXEC-04 | Phase 1 | Complete |
 | EXEC-05 | Phase 1 | Complete |
 | DLVR-05 | Phase 1 | Complete |
-| ISOL-01 | Phase 2 | Pending |
+| ISOL-01 | Phase 2 | Complete |
 | ISOL-02 | Phase 2 | Complete |
 | ISOL-03 | Phase 2 | Complete |
 | SAFE-01 | Phase 2 | Pending |
 | SAFE-02 | Phase 2 | Complete |
 | SAFE-03 | Phase 2 | Pending |
 | SAFE-04 | Phase 2 | Complete |
-| SAFE-05 | Phase 2 | Pending |
+| SAFE-05 | Phase 2 | Complete |
 | EXEC-01 | Phase 3 | Pending |
 | EXEC-02 | Phase 3 | Pending |
 | EXEC-03 | Phase 3 | Pending |

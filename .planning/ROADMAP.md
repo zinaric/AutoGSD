@@ -50,7 +50,7 @@ Plans:
 Plans:
 - [x] 02-01-PLAN.md — Schemas, error classes, and circuit breaker (foundation types)
 - [x] 02-02-PLAN.md — PhaseExecutor with safety caps and context isolation
-- [ ] 02-03-PLAN.md — RunOrchestrator and findNextIncompletePhase fix
+- [x] 02-03-PLAN.md — RunOrchestrator and findNextIncompletePhase fix
 
 ### Phase 3: Orchestration Engine
 **Goal**: The engine can drive a full multi-phase GSD project end-to-end without user input — reading phases from ROADMAP.md, detecting idle states, collecting deferred tests, and generating a final report
