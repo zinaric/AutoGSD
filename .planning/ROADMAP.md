@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - MCP scaffold, atomic state store, GSD artifact reader (completed 2026-04-26)
 - [ ] **Phase 2: Safety & Isolation** - Phase state machine, dual safety caps, subagent dispatch
-- [ ] **Phase 3: Orchestration Engine** - Full execution loop, idle detection, deferred test collection
+- [x] **Phase 3: Orchestration Engine** - Full execution loop, idle detection, deferred test collection (completed 2026-04-27)
 - [ ] **Phase 4: Delivery** - All MCP tools wired, Claude Code skill, dry-run, autonomy config
 
 ## Phase Details
@@ -62,11 +62,11 @@ Plans:
   3. Phrases matching "please verify", "test this", "manually check", and "confirm that" are captured to a JSONL file with phase, instruction, timestamp, and GSD context — never surfaced mid-run
   4. After all phases complete, the final report groups deferred tests by phase, numbered sequentially, and presents them in one block
   5. Selective re-run executes only failed or specified phases without re-running earlier clean phases
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 Plans:
 - [x] 03-01-PLAN.md — Schemas, IdleDetector, and DeferredTestWriter (foundation modules)
 - [x] 03-02-PLAN.md — DeferredTestCapture and ReportWriter (capture + report pipeline)
-- [ ] 03-03-PLAN.md — Wire into PhaseExecutor and RunOrchestrator (selective re-run + report)
+- [x] 03-03-PLAN.md — Wire into PhaseExecutor and RunOrchestrator (selective re-run + report)
 
 ### Phase 4: Delivery
 **Goal**: All MCP tools are fully wired to the orchestration engine, the Claude Code skill provides the user-facing interface, and differentiators (dry-run, autonomy config) are operational
@@ -89,5 +89,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete    | 2026-04-26 |
 | 2. Safety & Isolation | 3/3 | Complete |  |
-| 3. Orchestration Engine | 2/3 | In Progress|  |
+| 3. Orchestration Engine | 3/3 | Complete   | 2026-04-27 |
 | 4. Delivery | 0/TBD | Not started | - |
