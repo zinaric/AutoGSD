@@ -79,7 +79,7 @@ describe("MCP Server Smoke Test (DLVR-05)", () => {
     expect(output).toContain('"result"');
   }, 15000);
 
-  it("lists tools including autogsd-run and autogsd-status", async () => {
+  it("lists tools including autogsd-run-full-lifecycle and autogsd-get-run-status", async () => {
     const proc = startServer();
     await new Promise((r) => setTimeout(r, 1500));
 
@@ -101,7 +101,7 @@ describe("MCP Server Smoke Test (DLVR-05)", () => {
     sendJsonRpc(proc, "tools/list", {}, 2);
 
     const output = await collectOutput(proc, 5000);
-    expect(output).toContain("autogsd-run");
-    expect(output).toContain("autogsd-status");
+    expect(output).toContain("autogsd-run-full-lifecycle");
+    expect(output).toContain("autogsd-get-run-status");
   }, 15000);
 });
