@@ -49,7 +49,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **DLVR-01**: MCP server exposes `run-full-lifecycle` tool
 - [x] **DLVR-02**: MCP server exposes `run-phase` tool for targeted execution
 - [x] **DLVR-03**: MCP server exposes `get-run-status` tool for progress queries
-- [ ] **DLVR-04**: Claude Code skill (SKILL.md) provides user-facing interface invoking MCP tools
+- [x] **DLVR-04**: Claude Code skill (SKILL.md) provides user-facing interface invoking MCP tools
 - [x] **DLVR-05**: MCP server uses stdio transport
 - [x] **DLVR-06**: Dry-run mode previews what phases would run and decisions that would be made
 
@@ -111,7 +111,7 @@ Requirements for initial release. Each maps to roadmap phases.
 | DLVR-01 | Phase 4 | Complete |
 | DLVR-02 | Phase 4 | Complete |
 | DLVR-03 | Phase 4 | Complete |
-| DLVR-04 | Phase 4 | Pending |
+| DLVR-04 | Phase 4 | Complete |
 | DLVR-06 | Phase 4 | Complete |
 | AUTO-01 | Phase 4 | Complete |
 | AUTO-02 | Phase 4 | Complete |

@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - MCP scaffold, atomic state store, GSD artifact reader (completed 2026-04-26)
 - [ ] **Phase 2: Safety & Isolation** - Phase state machine, dual safety caps, subagent dispatch
 - [x] **Phase 3: Orchestration Engine** - Full execution loop, idle detection, deferred test collection (completed 2026-04-27)
-- [ ] **Phase 4: Delivery** - All MCP tools wired, Claude Code skill, dry-run, autonomy config
+- [x] **Phase 4: Delivery** - All MCP tools wired, Claude Code skill, dry-run, autonomy config (completed 2026-04-27)
 
 ## Phase Details
 
@@ -78,11 +78,11 @@ Plans:
   3. Dry-run mode previews which phases would execute and which GSD decision points would be auto-selected, without making any API calls or state changes
   4. Default autonomy is full autopilot; gated mode pauses between phases and presents a phase summary before proceeding; user can switch modes via the skill
   5. An end-to-end integration test against a real GSD project passes all 6 validation checks from the original spec
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 Plans:
 - [x] 04-01-PLAN.md — Wire MCP tools (run-full-lifecycle, run-phase, get-run-status, dry-run) to orchestration engine
 - [x] 04-02-PLAN.md — Autonomy configuration (full/gated/manual modes) in RunOrchestrator
-- [ ] 04-03-PLAN.md — Claude Code skill (SKILL.md) and integration tests for all 6 spec checks
+- [x] 04-03-PLAN.md — Claude Code skill (SKILL.md) and integration tests for all 6 spec checks
 
 ## Progress
 
@@ -94,4 +94,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 4/4 | Complete    | 2026-04-26 |
 | 2. Safety & Isolation | 3/3 | Complete |  |
 | 3. Orchestration Engine | 3/3 | Complete   | 2026-04-27 |
-| 4. Delivery | 2/3 | In Progress|  |
+| 4. Delivery | 3/3 | Complete   | 2026-04-27 |
