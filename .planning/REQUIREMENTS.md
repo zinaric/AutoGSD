@@ -41,8 +41,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **TEST-01**: Testing markers ("please verify", "test this", "manually check", "confirm that") captured to JSONL
 - [x] **TEST-02**: Deferred test items include: phase, instruction, timestamp, GSD context
-- [ ] **TEST-03**: Testing prompts never surface to user during execution
-- [ ] **TEST-04**: Final report groups deferred tests by phase, numbered sequentially
+- [x] **TEST-03**: Testing prompts never surface to user during execution
+- [x] **TEST-04**: Final report groups deferred tests by phase, numbered sequentially
 
 ### Delivery
 
@@ -106,8 +106,8 @@ Requirements for initial release. Each maps to roadmap phases.
 | EXEC-06 | Phase 3 | Pending |
 | TEST-01 | Phase 3 | Complete |
 | TEST-02 | Phase 3 | Complete |
-| TEST-03 | Phase 3 | Pending |
-| TEST-04 | Phase 3 | Pending |
+| TEST-03 | Phase 3 | Complete |
+| TEST-04 | Phase 3 | Complete |
 | DLVR-01 | Phase 4 | Pending |
 | DLVR-02 | Phase 4 | Pending |
 | DLVR-03 | Phase 4 | Pending |
