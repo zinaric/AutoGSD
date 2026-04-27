@@ -46,7 +46,7 @@ Plans:
   3. A non-recoverable subagent error halts the entire run and surfaces the diagnostic (no silent swallowing)
   4. Each phase's subagent receives only a scoped prompt — raw transcript never re-enters the orchestrator; only the structured summary object (phase, status, deferred_tests, errors, summary text) returns
   5. Phase state transitions (PENDING → RUNNING → DONE/FAILED) are written atomically and survive a process kill mid-transition
-**Plans:** 1/3 plans executed
+**Plans:** 3/3 plans complete
 Plans:
 - [x] 02-01-PLAN.md — Schemas, error classes, and circuit breaker (foundation types)
 - [x] 02-02-PLAN.md — PhaseExecutor with safety caps and context isolation
@@ -62,14 +62,18 @@ Plans:
   3. Phrases matching "please verify", "test this", "manually check", and "confirm that" are captured to a JSONL file with phase, instruction, timestamp, and GSD context — never surfaced mid-run
   4. After all phases complete, the final report groups deferred tests by phase, numbered sequentially, and presents them in one block
   5. Selective re-run executes only failed or specified phases without re-running earlier clean phases
-**Plans**: TBD
+**Plans:** 3 plans
+Plans:
+- [ ] 03-01-PLAN.md — Schemas, IdleDetector, and DeferredTestWriter (foundation modules)
+- [ ] 03-02-PLAN.md — DeferredTestCapture and ReportWriter (capture + report pipeline)
+- [ ] 03-03-PLAN.md — Wire into PhaseExecutor and RunOrchestrator (selective re-run + report)
 
 ### Phase 4: Delivery
 **Goal**: All MCP tools are fully wired to the orchestration engine, the Claude Code skill provides the user-facing interface, and differentiators (dry-run, autonomy config) are operational
 **Depends on**: Phase 3
 **Requirements**: DLVR-01, DLVR-02, DLVR-03, DLVR-04, DLVR-06, AUTO-01, AUTO-02, AUTO-03
 **Success Criteria** (what must be TRUE):
-  1. Calling `run-full-lifecycle` MCP tool on a project idea initiates the full GSD lifecycle (init → plan → execute all phases → report) and returns a run ID immediately
+  1. Calling `run-full-lifecycle` MCP tool on a project idea initiates the full GSD lifecycle (init -> plan -> execute all phases -> report) and returns a run ID immediately
   2. Calling `run-phase` targets a specific phase on an already-planned project; calling `get-run-status` returns current run progress
   3. Dry-run mode previews which phases would execute and which GSD decision points would be auto-selected, without making any API calls or state changes
   4. Default autonomy is full autopilot; gated mode pauses between phases and presents a phase summary before proceeding; user can switch modes via the skill
@@ -79,11 +83,11 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete    | 2026-04-26 |
-| 2. Safety & Isolation | 1/3 | In Progress|  |
-| 3. Orchestration Engine | 0/TBD | Not started | - |
+| 2. Safety & Isolation | 3/3 | Complete |  |
+| 3. Orchestration Engine | 0/3 | Not started | - |
 | 4. Delivery | 0/TBD | Not started | - |
