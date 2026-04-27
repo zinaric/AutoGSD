@@ -25,10 +25,14 @@ export function registerRunPhase(
         let runId: string | undefined;
 
         for (const id of existingRuns) {
-          const s = await stateManager.readState(id);
-          if (s.projectPath === projectPath) {
-            runId = id;
-            break;
+          try {
+            const s = await stateManager.readState(id);
+            if (s.projectPath === projectPath) {
+              runId = id;
+              break;
+            }
+          } catch {
+            logger.warn({ runId: id }, "Skipping unreadable run state");
           }
         }
 
@@ -48,8 +52,19 @@ export function registerRunPhase(
         // otherwise: target specific phase number
         const rerunConfig = rerunFailed ? {} : { phases: [phase] };
 
-        void orchestrator.run(runId, rerunConfig).catch((err) => {
+        void orchestrator.run(runId, rerunConfig).catch(async (err) => {
           logger.error({ runId, phase, err }, "Phase run failed");
+          try {
+            const failedState = await stateManager.readState(runId!);
+            const updated = {
+              ...failedState,
+              updatedAt: new Date().toISOString(),
+              phases: failedState.phases.map(p =>
+                p.status === "running" ? { ...p, status: "failed" as const, error: String(err) } : p
+              ),
+            };
+            await stateManager.writeState(updated);
+          } catch { /* state cleanup is best-effort */ }
         });
 
         logger.info({ runId, phase, rerunFailed }, "Phase execution started");
