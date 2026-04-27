@@ -11,7 +11,14 @@ vi.mock("./phase-executor.js", () => {
   class PhaseExecutor {
     run(...args: unknown[]) { return _runSpy(...args); }
   }
-  return { PhaseExecutor, DEFAULT_SAFETY_CONFIG: { wallTimeMs: 1800000, maxContinues: 5, maxTurns: 50 } };
+  return { PhaseExecutor, DEFAULT_SAFETY_CONFIG: { wallTimeMs: 1800000, maxContinues: 5, maxTurns: 50, idleTimeoutMs: 30000 } };
+});
+
+vi.mock("../reporting/report-writer.js", () => {
+  class ReportWriter {
+    generate = vi.fn().mockResolvedValue("/mock/REPORT.md");
+  }
+  return { ReportWriter };
 });
 
 import { PhaseExecutor } from "./phase-executor.js";
@@ -123,6 +130,69 @@ describe("RunOrchestrator", () => {
       // Executor called exactly once with phaseIndex=1
       expect(runSpy).toHaveBeenCalledTimes(1);
       expect(runSpy).toHaveBeenCalledWith(1, initialState);
+    });
+  });
+
+  describe("selective re-run", () => {
+    it("Test 8: explicit phases list re-runs only specified phases", async () => {
+      // Phase 1 complete, Phase 2 failed, Phase 3 pending
+      // rerunConfig: { phases: [2] } -- only Phase 2 should run
+      const initialState = makeRunState([
+        { status: "complete" },
+        { status: "failed" },
+        { status: "pending" },
+      ]);
+
+      vi.mocked(mockStateManager.readState).mockResolvedValue(initialState);
+      // After reset, phase 2 becomes pending; executor runs it and returns complete
+      const afterPhase2Run = makeRunState([
+        { status: "complete" },
+        { status: "complete" },
+        { status: "pending" },
+      ]);
+      runSpy.mockResolvedValueOnce(afterPhase2Run);
+
+      const orchestrator = new RunOrchestrator(mockStateManager);
+      await orchestrator.run("run-test-orchestrator", { phases: [2] });
+
+      // Only phase 2 executed (phaseIndex 1 = Phase number 2)
+      expect(runSpy).toHaveBeenCalledTimes(1);
+      expect(runSpy).toHaveBeenCalledWith(1, expect.anything());
+    });
+
+    it("Test 9: auto-detect re-runs only failed phases when no explicit list", async () => {
+      const initialState = makeRunState([
+        { status: "complete" },
+        { status: "failed" },
+      ]);
+
+      vi.mocked(mockStateManager.readState).mockResolvedValue(initialState);
+      const afterRerun = makeRunState([
+        { status: "complete" },
+        { status: "complete" },
+      ]);
+      runSpy.mockResolvedValueOnce(afterRerun);
+
+      const orchestrator = new RunOrchestrator(mockStateManager);
+      await orchestrator.run("run-test-orchestrator", {});  // empty rerunConfig = auto-detect
+
+      expect(runSpy).toHaveBeenCalledTimes(1);
+      expect(runSpy).toHaveBeenCalledWith(1, expect.anything());  // phaseIndex 1 = failed phase
+    });
+
+    it("Test 10: complete phases are always skipped in re-run", async () => {
+      const initialState = makeRunState([
+        { status: "complete" },
+        { status: "complete" },
+      ]);
+
+      vi.mocked(mockStateManager.readState).mockResolvedValue(initialState);
+
+      const orchestrator = new RunOrchestrator(mockStateManager);
+      await orchestrator.run("run-test-orchestrator", { phases: [1, 2] });
+
+      // No phases to run -- all complete, and complete phases are never re-run
+      expect(runSpy).not.toHaveBeenCalled();
     });
   });
 });
