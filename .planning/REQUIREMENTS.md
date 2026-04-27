@@ -55,9 +55,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Autonomy Configuration
 
-- [ ] **AUTO-01**: User can set autonomy level: full autopilot, gated (confirm at phase boundaries), or manual
-- [ ] **AUTO-02**: Default autonomy level is full autopilot
-- [ ] **AUTO-03**: Gated mode pauses between phases and presents phase summary before continuing
+- [x] **AUTO-01**: User can set autonomy level: full autopilot, gated (confirm at phase boundaries), or manual
+- [x] **AUTO-02**: Default autonomy level is full autopilot
+- [x] **AUTO-03**: Gated mode pauses between phases and presents phase summary before continuing
 
 ## v2 Requirements
 
@@ -113,9 +113,9 @@ Requirements for initial release. Each maps to roadmap phases.
 | DLVR-03 | Phase 4 | Complete |
 | DLVR-04 | Phase 4 | Pending |
 | DLVR-06 | Phase 4 | Complete |
-| AUTO-01 | Phase 4 | Pending |
-| AUTO-02 | Phase 4 | Pending |
-| AUTO-03 | Phase 4 | Pending |
+| AUTO-01 | Phase 4 | Complete |
+| AUTO-02 | Phase 4 | Complete |
+| AUTO-03 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 31 total

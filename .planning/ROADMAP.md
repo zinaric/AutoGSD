@@ -78,10 +78,10 @@ Plans:
   3. Dry-run mode previews which phases would execute and which GSD decision points would be auto-selected, without making any API calls or state changes
   4. Default autonomy is full autopilot; gated mode pauses between phases and presents a phase summary before proceeding; user can switch modes via the skill
   5. An end-to-end integration test against a real GSD project passes all 6 validation checks from the original spec
-**Plans:** 1/3 plans executed
+**Plans:** 2/3 plans executed
 Plans:
 - [x] 04-01-PLAN.md — Wire MCP tools (run-full-lifecycle, run-phase, get-run-status, dry-run) to orchestration engine
-- [ ] 04-02-PLAN.md — Autonomy configuration (full/gated/manual modes) in RunOrchestrator
+- [x] 04-02-PLAN.md — Autonomy configuration (full/gated/manual modes) in RunOrchestrator
 - [ ] 04-03-PLAN.md — Claude Code skill (SKILL.md) and integration tests for all 6 spec checks
 
 ## Progress
@@ -94,4 +94,4 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 | 1. Foundation | 4/4 | Complete    | 2026-04-26 |
 | 2. Safety & Isolation | 3/3 | Complete |  |
 | 3. Orchestration Engine | 3/3 | Complete   | 2026-04-27 |
-| 4. Delivery | 1/3 | In Progress|  |
+| 4. Delivery | 2/3 | In Progress|  |
