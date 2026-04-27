@@ -33,4 +33,5 @@ export const RunStateSchema = z.object({
   updatedAt: z.string(),
   phases: z.array(PhaseStateSchema).min(1),
   deferredTests: z.array(z.string()),
+  gatePaused: z.boolean().optional(),
 });

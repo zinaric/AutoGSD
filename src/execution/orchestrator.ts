@@ -6,6 +6,8 @@ import type { RunState } from "../state/types.js";
 import { logger } from "../lib/logger.js";
 import { ReportWriter } from "../reporting/report-writer.js";
 import type { RerunConfig } from "../state/schema.js";
+import { DEFAULT_AUTONOMY_CONFIG } from "../autonomy/config.js";
+import type { AutonomyConfig } from "../autonomy/config.js";
 import path from "path";
 
 function shouldRunPhase(
@@ -22,11 +24,13 @@ export class RunOrchestrator {
   private readonly stateManager: StateManager;
   private readonly executor: PhaseExecutor;
   private readonly reportWriter: ReportWriter;
+  private readonly autonomy: AutonomyConfig;
 
-  constructor(stateManager: StateManager, config?: Partial<SafetyConfig>, reportWriter?: ReportWriter) {
+  constructor(stateManager: StateManager, config?: Partial<SafetyConfig>, reportWriter?: ReportWriter, autonomy?: AutonomyConfig) {
     this.stateManager = stateManager;
     this.executor = new PhaseExecutor(stateManager, config);
     this.reportWriter = reportWriter ?? new ReportWriter();
+    this.autonomy = autonomy ?? DEFAULT_AUTONOMY_CONFIG;
   }
 
   async run(runId: string, rerunConfig?: RerunConfig): Promise<RunState> {
@@ -91,6 +95,14 @@ export class RunOrchestrator {
           throw err;
         }
         throw err;
+      }
+
+      // Gated/manual mode: pause after each phase and return to caller for re-invocation
+      if (this.autonomy.mode === "gated" || this.autonomy.mode === "manual") {
+        const phase = state.phases[phaseIndex];
+        logger.info({ runId, phaseIndex, phaseName: phase?.name, mode: this.autonomy.mode }, "Gated pause after phase");
+        await this.stateManager.writeState(state);
+        return { ...state, gatePaused: true };
       }
     }
 
