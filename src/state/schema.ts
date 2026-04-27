@@ -1,5 +1,20 @@
 import { z } from "zod";
 
+export const DeferredTestEntrySchema = z.object({
+  phase: z.string(),
+  instruction: z.string(),
+  timestamp: z.string(),
+  gsdContext: z.string(),
+});
+
+export type DeferredTestEntry = z.infer<typeof DeferredTestEntrySchema>;
+
+export const RerunConfigSchema = z.object({
+  phases: z.array(z.number()).optional(),
+});
+
+export type RerunConfig = z.infer<typeof RerunConfigSchema>;
+
 export const PhaseStatusSchema = z.enum(["pending", "running", "complete", "failed"]);
 
 export const PhaseStateSchema = z.object({
