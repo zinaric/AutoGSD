@@ -62,9 +62,9 @@ Plans:
   3. Phrases matching "please verify", "test this", "manually check", and "confirm that" are captured to a JSONL file with phase, instruction, timestamp, and GSD context — never surfaced mid-run
   4. After all phases complete, the final report groups deferred tests by phase, numbered sequentially, and presents them in one block
   5. Selective re-run executes only failed or specified phases without re-running earlier clean phases
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 Plans:
-- [ ] 03-01-PLAN.md — Schemas, IdleDetector, and DeferredTestWriter (foundation modules)
+- [x] 03-01-PLAN.md — Schemas, IdleDetector, and DeferredTestWriter (foundation modules)
 - [ ] 03-02-PLAN.md — DeferredTestCapture and ReportWriter (capture + report pipeline)
 - [ ] 03-03-PLAN.md — Wire into PhaseExecutor and RunOrchestrator (selective re-run + report)
 
@@ -89,5 +89,5 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete    | 2026-04-26 |
 | 2. Safety & Isolation | 3/3 | Complete |  |
-| 3. Orchestration Engine | 0/3 | Not started | - |
+| 3. Orchestration Engine | 1/3 | In Progress|  |
 | 4. Delivery | 0/TBD | Not started | - |

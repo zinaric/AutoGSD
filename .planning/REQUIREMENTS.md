@@ -32,15 +32,15 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **EXEC-01**: Full lifecycle mode: idea → project init → plan → execute all phases → report
 - [ ] **EXEC-02**: User can auto-select recommended options at GSD decision points
-- [ ] **EXEC-03**: Idle detection via timeout (default 30s) + pattern match triggers auto-continue
+- [x] **EXEC-03**: Idle detection via timeout (default 30s) + pattern match triggers auto-continue
 - [x] **EXEC-04**: GSD artifact reader parses ROADMAP.md, STATE.md, REQUIREMENTS.md natively
 - [x] **EXEC-05**: Phase discovery extracts phase list from ROADMAP.md
 - [ ] **EXEC-06**: Selective phase re-run: re-run only failed or specified phases without re-executing earlier clean phases
 
 ### Deferred Testing
 
-- [ ] **TEST-01**: Testing markers ("please verify", "test this", "manually check", "confirm that") captured to JSONL
-- [ ] **TEST-02**: Deferred test items include: phase, instruction, timestamp, GSD context
+- [x] **TEST-01**: Testing markers ("please verify", "test this", "manually check", "confirm that") captured to JSONL
+- [x] **TEST-02**: Deferred test items include: phase, instruction, timestamp, GSD context
 - [ ] **TEST-03**: Testing prompts never surface to user during execution
 - [ ] **TEST-04**: Final report groups deferred tests by phase, numbered sequentially
 
@@ -102,10 +102,10 @@ Requirements for initial release. Each maps to roadmap phases.
 | SAFE-05 | Phase 2 | Complete |
 | EXEC-01 | Phase 3 | Pending |
 | EXEC-02 | Phase 3 | Pending |
-| EXEC-03 | Phase 3 | Pending |
+| EXEC-03 | Phase 3 | Complete |
 | EXEC-06 | Phase 3 | Pending |
-| TEST-01 | Phase 3 | Pending |
-| TEST-02 | Phase 3 | Pending |
+| TEST-01 | Phase 3 | Complete |
+| TEST-02 | Phase 3 | Complete |
 | TEST-03 | Phase 3 | Pending |
 | TEST-04 | Phase 3 | Pending |
 | DLVR-01 | Phase 4 | Pending |
