@@ -59,6 +59,37 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **AUTO-02**: Default autonomy level is full autopilot
 - [x] **AUTO-03**: Gated mode pauses between phases and presents phase summary before continuing
 
+## v1.1 Requirements
+
+Requirements for GitHub README. Each maps to roadmap phases.
+
+### Branding
+
+- [ ] **BRAND-01**: README opens with project name and one-line tagline
+- [ ] **BRAND-02**: README displays license, build status, and version badges
+
+### Features
+
+- [ ] **FEAT-01**: README lists key capabilities with brief descriptions
+- [ ] **FEAT-02**: README highlights core value proposition (zero-prompt autonomous execution)
+
+### Architecture
+
+- [ ] **ARCH-01**: README includes architecture overview explaining MCP server + skill + subagent model
+- [ ] **ARCH-02**: README contains a visual diagram or structured breakdown of component flow
+
+### Usage
+
+- [ ] **USE-01**: README provides installation and setup instructions
+- [ ] **USE-02**: README shows usage examples for full lifecycle and single phase modes
+- [ ] **USE-03**: README includes configuration reference table with options and defaults
+
+### Community
+
+- [ ] **COMM-01**: README contains contributing guidelines (dev setup, PR process)
+- [ ] **COMM-02**: README declares project license
+- [ ] **COMM-03**: README shows project status and future roadmap highlights
+
 ## v2 Requirements
 
 ### Advanced Features
@@ -117,11 +148,16 @@ Requirements for initial release. Each maps to roadmap phases.
 | AUTO-02 | Phase 4 | Complete |
 | AUTO-03 | Phase 4 | Complete |
 
-**Coverage:**
+**v1 Coverage:**
 - v1 requirements: 31 total
 - Mapped to phases: 31
 - Unmapped: 0
 
+**v1.1 Coverage:**
+- v1.1 requirements: 12 total
+- Mapped to phases: 0
+- Unmapped: 12 ⚠️
+
 ---
 *Requirements defined: 2026-04-26*
-*Last updated: 2026-04-26 after roadmap creation*
+*Last updated: 2026-05-01 after v1.1 requirements definition*
