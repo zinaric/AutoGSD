@@ -147,6 +147,18 @@ Requirements for GitHub README. Each maps to roadmap phases.
 | AUTO-01 | Phase 4 | Complete |
 | AUTO-02 | Phase 4 | Complete |
 | AUTO-03 | Phase 4 | Complete |
+| BRAND-01 | Phase 5 | Pending |
+| BRAND-02 | Phase 5 | Pending |
+| FEAT-01 | Phase 5 | Pending |
+| FEAT-02 | Phase 5 | Pending |
+| ARCH-01 | Phase 5 | Pending |
+| ARCH-02 | Phase 5 | Pending |
+| USE-01 | Phase 5 | Pending |
+| USE-02 | Phase 5 | Pending |
+| USE-03 | Phase 5 | Pending |
+| COMM-01 | Phase 5 | Pending |
+| COMM-02 | Phase 5 | Pending |
+| COMM-03 | Phase 5 | Pending |
 
 **v1 Coverage:**
 - v1 requirements: 31 total
@@ -155,9 +167,9 @@ Requirements for GitHub README. Each maps to roadmap phases.
 
 **v1.1 Coverage:**
 - v1.1 requirements: 12 total
-- Mapped to phases: 0
-- Unmapped: 12 ⚠️
+- Mapped to phases: 12
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-04-26*
-*Last updated: 2026-05-01 after v1.1 requirements definition*
+*Last updated: 2026-05-01 after v1.1 roadmap creation*

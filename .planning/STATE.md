@@ -2,12 +2,12 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: GitHub README
-status: planning
-stopped_at: null
+status: in_progress
+stopped_at: Phase 5
 last_updated: "2026-05-01"
 last_activity: 2026-05-01
 progress:
-  total_phases: 0
+  total_phases: 1
   completed_phases: 0
   total_plans: 0
   completed_plans: 0
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-05-01)
 
 **Core value:** One command takes a project idea and produces a fully built codebase with all user-testing items collected and presented at the end — zero mid-run prompts.
-**Current focus:** Defining requirements for v1.1
+**Current focus:** Phase 5 — GitHub README
 
 ## Current Position
 
-Phase: Not started (defining requirements)
+Phase: 5 — GitHub README
 Plan: —
-Status: Defining requirements
-Last activity: 2026-05-01 — Milestone v1.1 started
+Status: Not started
+Last activity: 2026-05-01 — Roadmap created for v1.1
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -100,8 +100,7 @@ None yet.
 
 ### Blockers/Concerns
 
-- Claude Agent SDK (v0.2.119) is very new — structured summary return behavior needs validation before Phase 2 commits to handoff schema
-- GSD idle state patterns are inferred, not documented — needs empirical verification during Phase 3
+None for v1.1 (documentation-only milestone).
 
 ## Deferred Items
 
@@ -111,6 +110,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-27T07:19:59.761Z
-Stopped at: Completed 04-delivery 04-03-PLAN.md
+Last session: 2026-05-01
+Stopped at: Roadmap created — Phase 5 ready to plan
 Resume file: None
