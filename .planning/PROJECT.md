@@ -4,6 +4,19 @@
 
 A Claude Code skill backed by a TypeScript MCP server that runs GSD (Get Shit Done) autonomously — full autopilot from idea to built project. It reads GSD's planning artifacts (ROADMAP.md, STATE.md, REQUIREMENTS.md), owns its own execution engine with per-phase subagent isolation, defers all user-testing prompts to a final report, and enforces safety caps to prevent runaway loops.
 
+## Current Milestone: v1.1 GitHub README
+
+**Goal:** Create a full showcase README.md for the AutoGSD GitHub repo
+
+**Target features:**
+- Project branding (name, tagline, badges)
+- Feature highlights with descriptions
+- Architecture overview (MCP server + skill + subagent model)
+- Installation & setup instructions
+- Usage examples (full lifecycle, single phase)
+- Configuration reference
+- Contributing guidelines section
+
 ## Core Value
 
 One command takes a project idea and produces a fully built codebase with all user-testing items collected and presented at the end — zero mid-run prompts.
@@ -80,4 +93,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-26 after initialization*
+*Last updated: 2026-05-01 after milestone v1.1 start*
