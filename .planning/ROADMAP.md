@@ -23,7 +23,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 **v1.1 — GitHub README**
 
-- [ ] **Phase 5: GitHub README** - Full showcase README.md covering branding, features, architecture, usage, and community
+- [x] **Phase 5: GitHub README** - Full showcase README.md covering branding, features, architecture, usage, and community (completed 2026-05-01)
 
 ## Phase Details
 
@@ -102,6 +102,6 @@ Plans:
   3. A developer can follow the installation and setup instructions to get AutoGSD running from scratch, and can run both full-lifecycle and single-phase modes using the usage examples
   4. The architecture section explains the MCP server + skill + subagent model with a component diagram or structured breakdown clear enough that a new contributor understands how the layers interact
   5. A new contributor can find the contributing section, understand the dev setup, and know the PR process and project license
-**Plans:** 1 plans
+**Plans:** 1/1 plans complete
 Plans:
-- [ ] 05-01-PLAN.md — Create LICENSE file and full README.md (branding, features, architecture, usage, config, contributing)
+- [x] 05-01-PLAN.md — Create LICENSE file and full README.md (branding, features, architecture, usage, config, contributing)

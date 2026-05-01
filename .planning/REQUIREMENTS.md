@@ -65,30 +65,30 @@ Requirements for GitHub README. Each maps to roadmap phases.
 
 ### Branding
 
-- [ ] **BRAND-01**: README opens with project name and one-line tagline
-- [ ] **BRAND-02**: README displays license, build status, and version badges
+- [x] **BRAND-01**: README opens with project name and one-line tagline
+- [x] **BRAND-02**: README displays license, build status, and version badges
 
 ### Features
 
-- [ ] **FEAT-01**: README lists key capabilities with brief descriptions
-- [ ] **FEAT-02**: README highlights core value proposition (zero-prompt autonomous execution)
+- [x] **FEAT-01**: README lists key capabilities with brief descriptions
+- [x] **FEAT-02**: README highlights core value proposition (zero-prompt autonomous execution)
 
 ### Architecture
 
-- [ ] **ARCH-01**: README includes architecture overview explaining MCP server + skill + subagent model
-- [ ] **ARCH-02**: README contains a visual diagram or structured breakdown of component flow
+- [x] **ARCH-01**: README includes architecture overview explaining MCP server + skill + subagent model
+- [x] **ARCH-02**: README contains a visual diagram or structured breakdown of component flow
 
 ### Usage
 
-- [ ] **USE-01**: README provides installation and setup instructions
-- [ ] **USE-02**: README shows usage examples for full lifecycle and single phase modes
-- [ ] **USE-03**: README includes configuration reference table with options and defaults
+- [x] **USE-01**: README provides installation and setup instructions
+- [x] **USE-02**: README shows usage examples for full lifecycle and single phase modes
+- [x] **USE-03**: README includes configuration reference table with options and defaults
 
 ### Community
 
-- [ ] **COMM-01**: README contains contributing guidelines (dev setup, PR process)
-- [ ] **COMM-02**: README declares project license
-- [ ] **COMM-03**: README shows project status and future roadmap highlights
+- [x] **COMM-01**: README contains contributing guidelines (dev setup, PR process)
+- [x] **COMM-02**: README declares project license
+- [x] **COMM-03**: README shows project status and future roadmap highlights
 
 ## v2 Requirements
 
@@ -147,18 +147,18 @@ Requirements for GitHub README. Each maps to roadmap phases.
 | AUTO-01 | Phase 4 | Complete |
 | AUTO-02 | Phase 4 | Complete |
 | AUTO-03 | Phase 4 | Complete |
-| BRAND-01 | Phase 5 | Pending |
-| BRAND-02 | Phase 5 | Pending |
-| FEAT-01 | Phase 5 | Pending |
-| FEAT-02 | Phase 5 | Pending |
-| ARCH-01 | Phase 5 | Pending |
-| ARCH-02 | Phase 5 | Pending |
-| USE-01 | Phase 5 | Pending |
-| USE-02 | Phase 5 | Pending |
-| USE-03 | Phase 5 | Pending |
-| COMM-01 | Phase 5 | Pending |
-| COMM-02 | Phase 5 | Pending |
-| COMM-03 | Phase 5 | Pending |
+| BRAND-01 | Phase 5 | Complete |
+| BRAND-02 | Phase 5 | Complete |
+| FEAT-01 | Phase 5 | Complete |
+| FEAT-02 | Phase 5 | Complete |
+| ARCH-01 | Phase 5 | Complete |
+| ARCH-02 | Phase 5 | Complete |
+| USE-01 | Phase 5 | Complete |
+| USE-02 | Phase 5 | Complete |
+| USE-03 | Phase 5 | Complete |
+| COMM-01 | Phase 5 | Complete |
+| COMM-02 | Phase 5 | Complete |
+| COMM-03 | Phase 5 | Complete |
 
 **v1 Coverage:**
 - v1 requirements: 31 total
